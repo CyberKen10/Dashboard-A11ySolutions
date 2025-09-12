@@ -63,3 +63,17 @@ csvInput.addEventListener('change', function(e) {
     };
     reader.readAsText(file);
 });
+
+// Cargar datos automáticamente al abrir la página
+window.addEventListener('DOMContentLoaded', () => {
+    fetch('datos_empresa.csv')
+        .then(response => response.text())
+        .then(csv => {
+            const data = parseCSV(csv);
+            renderTable(data);
+            renderChart(data);
+        })
+        .catch(err => {
+            document.getElementById('table-container').innerHTML = '<p>Error al cargar los datos.</p>';
+        });
+});
