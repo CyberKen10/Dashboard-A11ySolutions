@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Empresarial</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Dashboard Empresarial</h1>
+    </header>
+    <main>
+        <input type="file" id="csvFile" accept=".csv" style="display:none">
+        <button onclick="document.getElementById('csvFile').click()">Cargar datos CSV</button>
+        <div id="table-container"></div>
+        <canvas id="chart" width="600" height="300"></canvas>
+    </main>
+    <footer>
+        <p>© 2025 Dashboard A11ySolutions</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
