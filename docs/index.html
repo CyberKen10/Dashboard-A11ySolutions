@@ -3,24 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Empresarial</title>
+    <title>Dashboard Ejecutivo | A11ySolutions</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <header>
-        <h1>Dashboard Empresarial</h1>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand__logo">A11y</span>
+            <div>
+                <h1>Dashboard Ejecutivo</h1>
+                <p>Visión integral de operaciones y proyectos</p>
+            </div>
+        </div>
+        <nav class="topbar__actions" aria-label="Acciones rápidas">
+            <button class="ghost" id="refreshButton" type="button">Actualizar datos</button>
+            <button class="primary" type="button" id="uploadTrigger">Cargar CSV</button>
+        </nav>
     </header>
+
     <main>
-        <input type="file" id="csvFile" accept=".csv" style="display:none">
-        <button onclick="document.getElementById('csvFile').click()">Cargar datos CSV</button>
-        <div id="table-container"></div>
-        <canvas id="chart" width="600" height="300"></canvas>
-        <div id="charts-container"></div>
+        <section class="controls" aria-label="Controles del panel">
+            <input type="file" id="csvFile" accept=".csv" hidden>
+            <div id="statusMessage" class="status hidden" role="status" aria-live="polite"></div>
+            <div class="control-group">
+                <label for="datasetSelect">Dataset</label>
+                <select id="datasetSelect">
+                    <option value="projects">Portafolio de proyectos</option>
+                    <option value="operations">Operaciones y soporte</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="searchInput">Buscar</label>
+                <input id="searchInput" type="search" placeholder="Proyecto, responsable, región">
+            </div>
+            <div class="control-group">
+                <label>Última actualización</label>
+                <span id="lastUpdated" class="muted">--</span>
+            </div>
+        </section>
+
+        <section class="kpis" aria-label="Indicadores clave">
+            <article class="kpi-card">
+                <span>Inversión total</span>
+                <strong id="kpiBudget">$0</strong>
+                <small id="kpiSpend">Gasto: $0</small>
+            </article>
+            <article class="kpi-card">
+                <span>Avance promedio</span>
+                <strong id="kpiProgress">0%</strong>
+                <small id="kpiProjects">0 iniciativas activas</small>
+            </article>
+            <article class="kpi-card">
+                <span>Riesgos críticos</span>
+                <strong id="kpiRisks">0</strong>
+                <small id="kpiTickets">0 tickets abiertos</small>
+            </article>
+            <article class="kpi-card">
+                <span>Satisfacción</span>
+                <strong id="kpiSatisfaction">0%</strong>
+                <small id="kpiRegion">Cobertura global</small>
+            </article>
+        </section>
+
+        <section class="charts" aria-label="Visualizaciones">
+            <div class="card">
+                <h2>Distribución por estado</h2>
+                <canvas id="statusChart" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h2>Presupuesto vs gasto</h2>
+                <canvas id="budgetChart" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h2>Avance de iniciativas</h2>
+                <canvas id="progressChart" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h2>Tickets por región</h2>
+                <canvas id="regionChart" height="200"></canvas>
+            </div>
+        </section>
+
+        <section class="table-section" aria-label="Detalle de datos">
+            <div class="table-header">
+                <h2>Detalle del portafolio</h2>
+                <span id="rowCount" class="muted"></span>
+            </div>
+            <div id="table-container"></div>
+        </section>
     </main>
+
     <footer>
-        <p>© 2025 Dashboard A11ySolutions</p>
+        <p>© 2025 Dashboard A11ySolutions · Datos simulados para demostración</p>
     </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
