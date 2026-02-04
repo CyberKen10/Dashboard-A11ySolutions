@@ -1,0 +1,10 @@
+Project,Owner,Status,Priority,StartDate,EndDate,Budget,Spend,Progress,Risks,Tickets,Satisfaction,Region
+Mesa de ayuda 24/7,Sofía Herrera,En curso,Alta,2025-01-01,2025-12-31,95000,52000,55,2,140,84,Norteamérica
+Gestión de incidentes,Tomás Ibarra,En curso,Alta,2025-02-01,2025-12-31,120000,68000,60,4,210,79,Europa
+Automatización NOC,Elena Bravo,Planificación,Media,2025-03-15,2025-11-30,88000,18000,22,3,65,82,Latinoamérica
+Monitoreo Cloud,Ricardo León,En curso,Media,2025-01-20,2025-09-30,102000,47000,46,2,98,87,Europa
+Renovación SLA,Laura Campos,Completado,Baja,2024-09-01,2025-02-28,45000,44000,100,1,30,90,Asia
+Migración SOC,Manuel Soto,En riesgo,Alta,2024-10-10,2025-05-20,130000,112000,58,5,175,74,Norteamérica
+Optimización backups,Natalia Reyes,En curso,Baja,2025-02-05,2025-08-15,60000,29000,41,1,48,88,Latinoamérica
+Gestión de activos,Juan Paredes,En curso,Media,2025-01-12,2025-10-01,70000,33000,38,2,57,81,Europa
+Calidad de servicio,Marcos Vidal,En curso,Media,2025-02-25,2025-11-20,78000,35000,45,2,63,85,Asia
